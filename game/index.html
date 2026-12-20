@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron Coast Courier — a mail-plane flight game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="hud"></canvas>
+
+<div id="vignette"></div>
+<div id="toast"></div>
+<div id="banner"></div>
+
+<section id="title-screen" class="screen">
+  <div class="title-card">
+    <div class="kicker">✉ THE EVENING POST · EST. 1962</div>
+    <h1>SAFFRON COAST<br><span>COURIER</span></h1>
+    <p class="tagline">Fly the little mail plane over a golden archipelago. Thread the beacon
+      rings, drop parcels on the painted bullseyes, ride the thermals, watch your fuel —
+      then bring her home to the island strip and land her gently.</p>
+    <div id="course-cards"></div>
+    <div class="title-row">
+      <button id="btn-how" class="btn ghost">How to fly (H)</button>
+      <button id="btn-sound" class="btn ghost">Sound: on (M)</button>
+      <span class="hint">Pick a route with the mouse or keys 1–4, Enter to take off.</span>
+    </div>
+  </div>
+</section>
+
+<section id="help-screen" class="screen hidden">
+  <div class="panel">
+    <h2>How to fly</h2>
+    <div class="keys">
+      <div><b>W / S</b> or <b>↑ / ↓</b></div><div>Climb / descend (S = nose down, like a stick)</div>
+      <div><b>A / D</b> or <b>← / →</b></div><div>Bank left / right — banking is how she turns</div>
+      <div><b>Shift / Ctrl</b> or <b>mouse wheel</b></div><div>Throttle up / down</div>
+      <div><b>Mouse</b></div><div>Move to steer gently (click the sky first); drag in orbit view</div>
+      <div><b>Q / E</b></div><div>Rudder — nudge the nose, straighten a landing</div>
+      <div><b>Space</b> or <b>F</b></div><div>Drop the parcel (watch the falling marker)</div>
+      <div><b>C</b></div><div>Camera: chase → cockpit → orbit → tower</div>
+      <div><b>L</b></div><div>Autopilot assist — she flies to the next beacon, you drop &amp; land</div>
+      <div><b>B</b></div><div>Wheel brakes on the ground</div>
+      <div><b>R</b></div><div>Back to the strip (or a fresh start in the air)</div>
+      <div><b>P / Esc</b></div><div>Pause</div>
+      <div><b>M</b></div><div>Mute</div>
+    </div>
+    <p class="note">Slow is dangerous: under ~45 knots she stalls and the nose drops.
+      Golden columns are thermals — circle in one to climb for free. Green rings are fuel.
+      Every route ends with a landing: slow, flat, on the centreline, gentle touchdown.</p>
+    <button id="btn-help-close" class="btn">Back</button>
+  </div>
+</section>
+
+<section id="pause-screen" class="screen hidden">
+  <div class="panel small">
+    <h2>Paused</h2>
+    <p class="note" id="pause-note">The post waits for no one — well, just this once.</p>
+    <button id="btn-resume" class="btn">Keep flying (P)</button>
+    <button id="btn-restart" class="btn ghost">Restart route (R)</button>
+    <button id="btn-quit" class="btn ghost">Back to the post office</button>
+  </div>
+</section>
+
+<section id="results-screen" class="screen hidden">
+  <div class="panel">
+    <div class="kicker" id="results-kicker">ROUTE COMPLETE</div>
+    <h2 id="results-title">Delivered!</h2>
+    <div id="grade-stamp">S</div>
+    <table id="results-table"></table>
+    <p class="note" id="results-note"></p>
+    <div class="title-row">
+      <button id="btn-again" class="btn">Fly it again</button>
+      <button id="btn-next" class="btn ghost">Next route</button>
+      <button id="btn-menu" class="btn ghost">Post office</button>
+    </div>
+  </div>
+</section>
+
+<div id="touch-note">Best with keyboard &amp; mouse on a desktop browser.</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Saffron Coast Courier — postcard-at-dusk UI: cream paper, ink navy, saffron. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #1b2a4a; }
+body { font-family: Georgia, 'Times New Roman', serif; color: #fdf6e3; }
+#gl, #hud { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#hud { pointer-events: none; }
+#vignette { position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(10,16,38,.42) 100%); }
+#toast { position: fixed; left: 50%; top: 21%; transform: translate(-50%,-50%);
+  font-size: clamp(20px, 3.4vw, 40px); font-weight: bold; letter-spacing: .04em;
+  color: #ffe9b0; text-shadow: 0 2px 0 #7a3b12, 0 4px 18px rgba(0,0,0,.55);
+  opacity: 0; transition: opacity .25s; pointer-events: none; text-align: center; white-space: nowrap; }
+#banner { position: fixed; left: 50%; bottom: 15%; transform: translateX(-50%);
+  font-size: clamp(14px, 1.7vw, 21px); font-style: italic; color: #fff3d6;
+  background: rgba(20,30,58,.55); border: 1px solid rgba(255,217,138,.5); border-radius: 999px;
+  padding: 7px 20px; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
+
+.screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(rgba(16,24,52,.18), rgba(16,24,52,.45)); z-index: 5; }
+.hidden { display: none !important; }
+.title-card { max-width: 880px; width: min(94vw, 880px); text-align: center; padding: 18px 10px; }
+.kicker { letter-spacing: .34em; font-size: 12px; color: #ffd98a; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+h1 { font-size: clamp(44px, 8.5vw, 92px); line-height: .95; letter-spacing: .02em; color: #fff7e0;
+  text-shadow: 0 3px 0 #b95f16, 0 8px 30px rgba(0,0,0,.6); margin: 8px 0 10px; }
+h1 span { color: #ffb340; }
+.tagline { max-width: 640px; margin: 0 auto 18px; font-size: clamp(14px,1.8vw,18px); line-height: 1.45;
+  color: #fff3d6; text-shadow: 0 1px 8px rgba(0,0,0,.8); }
+#course-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.course { text-align: left; cursor: pointer; border-radius: 14px; padding: 14px 14px 12px;
+  background: linear-gradient(165deg, rgba(255,248,228,.96), rgba(255,232,190,.92));
+  color: #26355e; border: 3px solid transparent; box-shadow: 0 10px 28px rgba(0,0,0,.45);
+  transition: transform .15s, border-color .15s; font-family: inherit; }
+.course:hover, .course.sel { transform: translateY(-4px) rotate(-.4deg); border-color: #ff9d2e; }
+.course .no { font-size: 11px; letter-spacing: .22em; color: #b95f16; font-weight: bold; }
+.course h3 { font-size: 19px; margin: 3px 0 5px; line-height: 1.15; }
+.course p { font-size: 12.5px; line-height: 1.4; color: #46557e; min-height: 52px; }
+.course .meta { font-size: 11.5px; margin-top: 7px; color: #7a5a1e; border-top: 1px dashed #d9b877; padding-top: 6px; }
+.course .best { font-weight: bold; color: #1d7a4f; }
+.title-row { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.hint { font-size: 13px; font-style: italic; color: #ffe9b0; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.btn { font-family: inherit; font-size: 16px; font-weight: bold; cursor: pointer;
+  background: linear-gradient(#ffb340, #f08a1d); color: #3a2005; border: 2px solid #ffe1a8;
+  border-radius: 999px; padding: 10px 24px; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: rgba(20,30,58,.65); color: #ffe9b0; border-color: rgba(255,217,138,.65); }
+.panel { position: relative; width: min(94vw, 620px); max-height: 92vh; overflow: auto;
+  background: linear-gradient(170deg, #fff8e4, #ffeec9); color: #26355e; border-radius: 18px;
+  padding: 28px 34px; box-shadow: 0 24px 60px rgba(0,0,0,.55); text-align: center; }
+.panel.small { width: min(94vw, 400px); display: flex; flex-direction: column; gap: 12px; }
+.panel h2 { font-size: 36px; margin-bottom: 14px; color: #26355e; }
+.panel .kicker { color: #b95f16; text-shadow: none; }
+.keys { display: grid; grid-template-columns: 210px 1fr; gap: 7px 16px; text-align: left;
+  font-size: 14.5px; margin-bottom: 14px; }
+.keys b { color: #b95f16; }
+.note { font-size: 14.5px; line-height: 1.5; color: #46557e; margin: 10px 0 16px; }
+#grade-stamp { position: absolute; top: 66px; right: 34px; width: 92px; height: 92px;
+  border: 5px solid #c93a2e; border-radius: 50%; color: #c93a2e; font-size: 58px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center; transform: rotate(12deg);
+  opacity: .88; background: rgba(255,255,255,.25); }
+#results-table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 6px 0 4px; }
+#results-table td { padding: 6px 8px; border-bottom: 1px dashed #d9b877; text-align: left; }
+#results-table td:last-child { text-align: right; font-weight: bold; }
+#results-table tr.total td { border-top: 2px solid #b95f16; border-bottom: none; font-size: 20px; }
+#touch-note { position: fixed; left: 50%; bottom: 8px; transform: translateX(-50%);
+  font-size: 12px; color: rgba(255,243,214,.75); text-shadow: 0 1px 4px #000; z-index: 4; pointer-events: none; }
+@media (max-width: 760px) { #course-cards { grid-template-columns: repeat(2, 1fr); }
+  .keys { grid-template-columns: 130px 1fr; } }
